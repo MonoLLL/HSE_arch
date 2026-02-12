@@ -148,10 +148,10 @@
                 pm.test("Response is array", function () {
                     pm.expect(pm.response.json()).to.be.an("array");
                 });
-![GitHub Image](img/Обращение_по_id_студента.jpg)
+![GitHub Image](img/По_id_студента.jpg)
 ### DELETE ('/api/tickets/{id}') - Удалим обращение по id
 - Request - http://localhost:8080/api/tickets/{{Id}}
 - Post-response - m.test("Status code is 204", function () {
                     pm.response.to.have.status(204);
                 });
-![GitHub Image](img/Удаление_второго_обращения.jpg) 
+![GitHub Image](img/Удаление.jpg) 
