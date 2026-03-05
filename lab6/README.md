@@ -37,7 +37,7 @@
 
 **Эффект:** сокращение накладных расходов на повторное создание клиентов и унификация доступа к инфраструктурным компонентам.
 
-> **UML:**  синглтон  
+![GitHub Image](img/single.png)
 ```python
 class MeiliClientSingleton:
     _instance = None
