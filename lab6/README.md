@@ -65,7 +65,7 @@ class MeiliClientSingleton:
 
 **Эффект:** упрощение расширения системы (например, добавление нового канала уведомлений) и снижение связанности кода.
 
-> **UML:** фактори
+![GitHub Image](img/fact.png)
 ```python
 from abc import ABC, abstractmethod
 
@@ -109,7 +109,7 @@ class NotifierFactory:
 
 **Эффект:** упрощение кода формирования сущностей, снижение риска ошибок при работе с большим числом параметров.
 
-> **UML:** билдер  
+![GitHub Image](img/build.png)
 ```python
 from dataclasses import dataclass
 from typing import Optional, List
@@ -175,7 +175,7 @@ class FAQViewBuilder:
 
 **Эффект:** единый контракт `search(query)` для разных источников поиска и возможность безопасной замены поискового механизма без переписывания контроллеров/сервисов.
 
-> **UML:** адаптер 
+![GitHub Image](img/adapter.png)
 ```python
 from abc import ABC, abstractmethod
 from typing import List, Dict
@@ -213,7 +213,7 @@ class PostgresSearchAdapter(SearchProvider):
 
 **Эффект:** упрощение роутеров, снижение связанности, более прозрачная структура бизнес-операций.
 
-> **UML:** фасад 
+![GitHub Image](img/facade.png)
 ```python
 class SupportFacade:
     def __init__(self, search_service, incoming_service, faq_service):
@@ -245,7 +245,7 @@ class SupportFacade:
 
 **Эффект:** бизнес-код остаётся чистым, а функциональность мониторинга и контроля подключается отдельным слоем.
 
-> **UML:** декор 
+![GitHub Image](img/deco.png)
 ```python
 import time
 
@@ -278,7 +278,7 @@ class SearchServiceLoggingDecorator(SearchService):
 
 **Эффект:** централизованный контроль доступа и возможность оптимизации производительности без вмешательства в основную логику.
 
-> **UML:** прокся 
+![GitHub Image](img/proxy.png)
 ```python
 class AdminService:
     def list_incoming(self):
@@ -318,7 +318,7 @@ class AdminServiceAuthProxy(AdminService):
 
 **Эффект:** изменение поведения без переписывания контроллеров и без условий внутри бизнес-логики.
 
-> **UML:** стратег  
+![GitHub Image](img/strategy.png) 
 ```python
 from abc import ABC, abstractmethod
 
@@ -363,7 +363,7 @@ class SearchContext:
 
 **Эффект:** обработка обращений не зависит от механизма уведомлений; добавление нового вида уведомлений делается подписчиком, а не переписыванием основной логики.
 
-> **UML:** обс
+![GitHub Image](img/obs.png)
 ```python
 from abc import ABC, abstractmethod
 from typing import List, Dict
@@ -406,7 +406,7 @@ class EventBus:
 
 **Эффект:** унификация админ-операций, удобство тестирования и логирования, подготовка к расширению (например, очередь задач).
 
-> **UML:** команда 
+![GitHub Image](img/comm.png)
 ```python
 from abc import ABC, abstractmethod
 
@@ -446,7 +446,7 @@ class PublishFAQCommand(Command):
 
 **Эффект:** валидация становится расширяемой: можно добавлять/убирать шаги без переписывания одной большой функции.
 
-> **UML:** цепь 
+![GitHub Image](img/chain.png)
 ```python
 from abc import ABC, abstractmethod
 
@@ -486,7 +486,7 @@ class ChannelHandler(Handler):
 
 **Эффект:** единообразие обработки запросов и снижение дублирования кода в обработчиках API.
 
-> **UML:** шаблон
+![GitHub Image](img/temp.png)
 ```python
 from abc import ABC, abstractmethod
 
